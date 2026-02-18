@@ -44,11 +44,35 @@ while user_input != "checkout":
             print("  ***EMPTY***  ")
         print("---------------\n")
     
-    # When 'checkout command entered, break while loop preventing further items
+    # When 'checkout' command entered, break while loop preventing further items
     # from being added
     elif user_input == 'checkout':
         break
     
+    # When 'remove' command entered, prompt user to enter item they wish to 
+    # remove. If item exists in the cart, user will be prompted for a quantity 
+    # of the item to remove and corresponding changes to the cart will be made
+    elif user_input == "remove":
+        item_to_remove = str(input("What would you like to remove? "))
+        if item_to_remove in shopping_cart:
+            remove_quantity = int(input(f"Remove how many {item_to_remove}? "))
+            # Notify user if an invalid quantity of the item to remove is input
+            while remove_quantity > shopping_cart[item_to_remove]:
+                print(f"Entered quantity of {item_to_remove} to remove exceeds "
+                      f"current cart quantity ({shopping_cart[item_to_remove]})."
+                      "Please try again.")
+                # Ask user to reenter an appropriate quantity
+                remove_quantity = int(input(f"Remove how many {item_to_remove}? "))
+            # Remove items requested and provide an update of item total in cart
+            shopping_cart[item_to_remove] -= remove_quantity
+            print(f"> {remove_quantity}x {item_to_remove} removed from cart. "
+                  f"{shopping_cart[item_to_remove]}x {item_to_remove} remain.\n")
+            # Remove the item from the shopping cart dictionary if none remain
+            if shopping_cart[item_to_remove] == 0:
+                del shopping_cart[item_to_remove]
+        elif item_to_remove not in shopping_cart:
+            print(f"{item_to_remove} is not in your cart.")
+
     # When an item is input, prompt user for corresponding quantity and add 
     # the input item/quantity to the shopping cart
     else:
@@ -65,5 +89,4 @@ if shopping_cart:
 else:
     print("  ***EMPTY***  ")
 print("----------------\n")
-
 print("Thank you for shopping at Tyler's Supermarket!\n")

@@ -60,7 +60,7 @@ while user_input != "checkout":
             while remove_quantity > shopping_cart[item_to_remove]:
                 print(f"Entered quantity of {item_to_remove} to remove exceeds "
                       f"current cart quantity ({shopping_cart[item_to_remove]})."
-                      "Please try again.")
+                      " Please try again.")
                 # Ask user to reenter an appropriate quantity
                 remove_quantity = int(input(f"Remove how many {item_to_remove}? "))
             # Remove items requested and provide an update of item total in cart
@@ -77,8 +77,13 @@ while user_input != "checkout":
     # the input item/quantity to the shopping cart
     else:
         item_quantity = int(input(f"How many? "))
-        shopping_cart[user_input] = item_quantity
-        print(f"> {item_quantity}x {user_input} added to cart\n")
+        if user_input in shopping_cart:
+            shopping_cart[user_input] +=  item_quantity
+            print(f"> {item_quantity} more {user_input} added to cart\n")
+        else:
+            shopping_cart[user_input] = item_quantity
+            print(f"> {item_quantity}x {user_input} added to cart. "
+                  f"{shopping_cart[user_input]} total {user_input} in cart.\n")
 
 # Output the total contents of the cart and goodbye message when user enters 
 # the 'checkout' command

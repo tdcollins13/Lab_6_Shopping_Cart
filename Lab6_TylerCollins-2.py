@@ -16,6 +16,14 @@ the cart and ends the program.
 # Dictionary to contain shopping items entered by the user
 shopping_cart: dict[str, int] = {}
 
+# Output greeting message and program instructions w/ command options
+print("Welcome to Tyler's Supermarket!\n")
+print("When prompted, please enter an item you wish to add to your cart.")
+print("Or, enter one of the following commands:\n"
+      "-- 'view' to see the contents of your cart\n"
+      "-- 'remove' to remove an item from your cart\n"
+      "-- 'checkout' to finish shopping\n")
+
 # Begin while loop that allows user to add, remove, or view items in their 
 # cart depending on their response to the input prompt that starts each 
 # iteration.

@@ -44,9 +44,26 @@ while user_input != "checkout":
             print("  ***EMPTY***  ")
         print("---------------\n")
     
+    # When 'checkout command entered, break while loop preventing further items
+    # from being added
+    elif user_input == 'checkout':
+        break
+    
     # When an item is input, prompt user for corresponding quantity and add 
     # the input item/quantity to the shopping cart
     else:
         item_quantity = int(input(f"How many? "))
         shopping_cart[user_input] = item_quantity
         print(f"> {item_quantity}x {user_input} added to cart\n")
+
+# Output the total contents of the cart and goodbye message when user enters 
+# the 'checkout' command
+print("\n-- FINAL CART --")
+if shopping_cart:
+    for item, quantity in shopping_cart.items():
+        print(f"{item}: {quantity}")
+else:
+    print("  ***EMPTY***  ")
+print("----------------\n")
+
+print("Thank you for shopping at Tyler's Supermarket!\n")

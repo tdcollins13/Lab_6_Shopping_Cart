@@ -13,4 +13,17 @@ the user can input the 'checkout' command which outputs the total contents of
 the cart and ends the program.
 """
 
+# Dictionary to contain shopping items entered by the user
 shopping_cart: dict[str, int] = {}
+
+# Begin while loop that allows user to add, remove, or view items in their 
+# cart depending on their response to the input prompt that starts each 
+# iteration.
+user_input: str = ""
+while user_input != "checkout":
+
+    # Prompt user to input an item and the desired quantity to add to their cart
+    user_input = str(input("What would you like? "))
+    item_quantity = int(input(f"How many? "))
+    shopping_cart[user_input] = item_quantity
+    print(f"> {item_quantity}x {user_input} added to cart\n")

@@ -32,6 +32,21 @@ while user_input != "checkout":
 
     # Prompt user to input an item and the desired quantity to add to their cart
     user_input = str(input("What would you like? "))
-    item_quantity = int(input(f"How many? "))
-    shopping_cart[user_input] = item_quantity
-    print(f"> {item_quantity}x {user_input} added to cart\n")
+
+    # When 'view' command entered, output the current contents of the user's 
+    # cart, or notify user that the cart is empty
+    if user_input == 'view':
+        print("\n-- YOUR CART --")
+        if shopping_cart:
+            for item, quantity in shopping_cart.items():
+                print(f"{item}: {quantity}")
+        else:
+            print("  ***EMPTY***  ")
+        print("---------------\n")
+    
+    # When an item is input, prompt user for corresponding quantity and add 
+    # the input item/quantity to the shopping cart
+    else:
+        item_quantity = int(input(f"How many? "))
+        shopping_cart[user_input] = item_quantity
+        print(f"> {item_quantity}x {user_input} added to cart\n")
